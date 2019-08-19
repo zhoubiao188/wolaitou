@@ -4,7 +4,7 @@
 # Log file
 *.log
 
-#mac system
+#mac filter system file
 *.DS_Store
 
 # BlueJ files
