@@ -5,7 +5,7 @@
  * @create: 2019/08/20 17:32
  */
 
-package cn.com.scitc.wlt;
+package cn.com.scitc.wlt.wlt;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
