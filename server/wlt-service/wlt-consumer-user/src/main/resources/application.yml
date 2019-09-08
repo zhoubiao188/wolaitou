@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: eureka-client-wlt-consumer-user
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/_wlt?serverTimezone=GMT%2B8&autoReconnect=true
+    username: root
+    password: root
+  # 缓存使用redis
+  cache:
+    type: redis
+  redis:
+    database: 0
+    host: 127.0.0.1
+    port: 6379
+    password:
+    timeout: 5000
+    jedis:
+      pool:
+        max-active: 8
+        max-wait: 5000
+        max-idle: 8
+        min-idle: 1
+server:
+  port: 7001
+  # 根路径
+  servlet:
+    context-path: /wlt-consumer-user
+
+#mysql
+
+# 注册到eureka注册中心
+eureka:
+  client:
+    service-url:
+      defaultZone: http://server1:8000/eureka/

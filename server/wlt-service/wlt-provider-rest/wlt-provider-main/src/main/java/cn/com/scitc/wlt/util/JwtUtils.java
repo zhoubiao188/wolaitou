@@ -33,13 +33,13 @@ public class JwtUtils {
 
     private Map<String, String> tokenMap = new ConcurrentHashMap<>(32);
 
-    @Value("${jwt.secret}")
+    @Value("${wlt.jwt.secret}")
     private String secret;
 
-    @Value("${jwt.expiration}")
+    @Value("${wlt.jwt.expiration}")
     private Long access_token_expiration;
 
-    @Value("${jwt.expiration}")
+    @Value("${wlt.jwt.expiration}")
     private Long refresh_token_expiration;
 
     private final SignatureAlgorithm SIGNATURE_ALGORITHM = SignatureAlgorithm.HS256;
@@ -58,6 +58,7 @@ public class JwtUtils {
         } catch (Exception e) {
             userDetail = null;
         }
+        log.info("userId:" + userDetail);
         return userDetail;
     }
 
@@ -159,7 +160,6 @@ public class JwtUtils {
 
     public boolean containToken(String userName, String token) {
         if (userName != null && tokenMap.containsKey(userName) && tokenMap.get(userName).equals(token)) {
-            log.info( "containToken...." );
             return true;
         }
         return false;

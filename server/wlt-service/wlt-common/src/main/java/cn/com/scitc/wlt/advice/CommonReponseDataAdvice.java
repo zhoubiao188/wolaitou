@@ -5,10 +5,10 @@
  * @create: 2019/08/20 19:55
  */
 
-package cn.com.scitc.wlt.wlt.advice;
+package cn.com.scitc.wlt.advice;
 
-import cn.com.scitc.wlt.wlt.annotation.IgnoreResponseAdvice;
-import cn.com.scitc.wlt.wlt.vo.CommonResponse;
+import cn.com.scitc.wlt.vo.CommonResponse;
+import cn.com.scitc.wlt.annotation.IgnoreResponseAdvice;
 import org.springframework.core.MethodParameter;
 import org.springframework.http.MediaType;
 import org.springframework.http.converter.HttpMessageConverter;

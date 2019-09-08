@@ -5,7 +5,7 @@
  * @create: 2019/08/24 12:26
  */
 
-package cn.com.scitc.wlt.util;
+package cn.com.scitc.wlt.utils;
 
 public enum  RetCode {
 

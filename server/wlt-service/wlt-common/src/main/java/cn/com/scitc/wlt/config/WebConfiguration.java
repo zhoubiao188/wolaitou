@@ -5,7 +5,7 @@
  * @create: 2019/08/20 23:25
  */
 
-package cn.com.scitc.wlt.wlt.config;
+package cn.com.scitc.wlt.config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.converter.HttpMessageConverter;

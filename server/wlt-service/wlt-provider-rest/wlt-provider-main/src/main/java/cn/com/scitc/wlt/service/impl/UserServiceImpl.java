@@ -13,8 +13,9 @@ import cn.com.scitc.wlt.mapper.WltUserRoleMapper;
 import cn.com.scitc.wlt.model.WltRole;
 import cn.com.scitc.wlt.model.WltUser;
 import cn.com.scitc.wlt.service.UserService;
-import cn.com.scitc.wlt.util.LoginUserUtil;
+import cn.com.scitc.wlt.util.JwtUtils;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -26,16 +27,17 @@ import java.util.Date;
 @Slf4j
 @SuppressWarnings("all")
 public class UserServiceImpl implements UserService {
+
     public final WltUserMapper wltUserMapper;
     public final WltRoleMapper wltRoleMapper;
     public final PasswordEncoder passwordEncoder;
     public final WltUserRoleMapper wltUserRoleMapper;
 
-
     public UserServiceImpl(WltUserMapper wltUserMapper,
                            WltRoleMapper wltRoleMapper,
                            PasswordEncoder passwordEncoder,
-                           WltUserRoleMapper wltUserRoleMapper) {
+                           WltUserRoleMapper wltUserRoleMapper,
+                           JwtUtils jwtTokenUtil) {
         this.wltUserMapper = wltUserMapper;
         this.wltRoleMapper = wltRoleMapper;
         this.passwordEncoder = passwordEncoder;
@@ -93,6 +95,7 @@ public class UserServiceImpl implements UserService {
         wltUserRoleMapper.insertRole(user.getId(), user.getId());
 
     }
+
 
     @Override
     @Transactional

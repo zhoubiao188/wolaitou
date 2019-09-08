@@ -7,5 +7,9 @@
 
 package cn.com.scitc.wlt.Swiper;
 
-public class SwiperDaoTest {
+import cn.com.scitc.wlt.MainApplicationTests;
+
+public class SwiperDaoTest extends MainApplicationTests {
+
+
 }
