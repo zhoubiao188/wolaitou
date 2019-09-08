@@ -3,16 +3,40 @@ server:
 spring:
   application:
     name: wlt-gateway
+  # 缓存使用redis
+  cache:
+    type: redis
+  redis:
+    database: 0
+    host: 127.0.0.1
+    port: 6379
+    password:
+    timeout: 5000
+    jedis:
+      pool:
+        max-active: 8
+        max-wait: 5000
+        max-idle: 8
+        min-idle: 1
   cloud:
     gateway:
+      routes:
+        - id: eureka-client-wlt-consumer-user
+          uri: lb://eureka-client-wlt-consumer-user
+          predicates:
+            - Path=/eureka-client-wlt-consumer-user/**
+        - id: eureka-client-wlt-swiper-consumer
+          uri: lb://eureka-client-wlt-swiper-consumer
+          predicates:
+            - Path=/eureka-client-wlt-swiper-consumer
       discovery:
         locator:
           enabled: true
+          lower-case-service-id: true
+logging:
+  level:
+    org.springframework.cloud.gateway: debug
 eureka:
   client:
     service-url:
       defaultZone: http://server1:8000/eureka/
-
-logging:
-  level:
-    org.springframework.cloud.gateway: debug
