@@ -21,7 +21,6 @@ import cn.com.scitc.wlt.vo.ServiceResult;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -58,8 +57,6 @@ public class UserController {
 
     private final SmsService smsService;
 
-    @Value("${jwt.header}")
-    private String tokenHeader;
 
     public UserController(PasswordEncoder passwordEncoder,
                           @Qualifier("CustomUserDetailsService") UserDetailsService userDetailsService,

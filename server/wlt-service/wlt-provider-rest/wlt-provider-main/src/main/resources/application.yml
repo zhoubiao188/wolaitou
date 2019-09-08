@@ -41,6 +41,7 @@ server:
   # 根路径
   servlet:
     context-path: /wlt-provider-main
+  max-http-header-size: 20480
 
 # 注册到eureka注册中心
 eureka:
@@ -49,12 +50,12 @@ eureka:
       defaultZone: http://server1:8000/eureka/
 
 # jwt 配置
-jwt:
-  header: Authorization
-  secret: mySecret
-  #token有效期一天
-  expiration: 86400
-  tokenHead: "Bearer "
+wlt:
+  jwt:
+    header: Authorization
+    secret: mySecret
+    expiration: 86400
+    tokenHead: "Bearer "
 
 
 # 阿里云短信平台
@@ -64,4 +65,12 @@ aliyun:
     accessKeySecret: u0mNgxKk7g6opj48wBtbLoRXDTiPuX
     template:
       code: SMS_137670645
+
+# 七牛云上传配置
+qiniu:
+  accessKey: p_NTwd7c32ZfzDO_7oMw4jPEezrBg0pseTcJXbS_
+  secretKey: rdTO7mbFSYxOESDOMzb0CKljU19XNAzOcgFADjX1
+  bucket: wolaitouresource
+  path: ityoudream.com
+
 

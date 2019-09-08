@@ -7,5 +7,9 @@
 
 package cn.com.scitc.wlt.service;
 
-public class FeignUserService {
+import cn.com.scitc.wlt.service.user.ExtendsUserService;
+import org.springframework.cloud.openfeign.FeignClient;
+
+@FeignClient(name = "eureka-client-wlt-provider-main")
+public interface FeignUserService  extends ExtendsUserService {
 }
