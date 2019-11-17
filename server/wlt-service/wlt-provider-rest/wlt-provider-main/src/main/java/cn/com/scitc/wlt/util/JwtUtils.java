@@ -9,12 +9,15 @@ package cn.com.scitc.wlt.util;
 
 import cn.com.scitc.wlt.model.WltRole;
 import cn.com.scitc.wlt.model.WltUser;
-import com.alibaba.fastjson.JSONObject;
+import cn.com.scitc.wlt.vo.ApiResponse;
+import com.google.gson.Gson;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.CompressionCodecs;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -22,9 +25,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
-
 @Component
-@Slf4j
 public class JwtUtils {
     public static final String ROLE_REFRESH_TOKEN = "ROLE_REFRESH_TOKEN";
 
@@ -33,6 +34,8 @@ public class JwtUtils {
 
     private Map<String, String> tokenMap = new ConcurrentHashMap<>(32);
 
+    @Autowired
+    private Gson gson;
     @Value("${wlt.jwt.secret}")
     private String secret;
 
@@ -44,29 +47,26 @@ public class JwtUtils {
 
     private final SignatureAlgorithm SIGNATURE_ALGORITHM = SignatureAlgorithm.HS256;
 
-
     public WltUser getUserFromToken(String token) {
         WltUser userDetail;
         try {
             final Claims claims = getClaimsFromToken(token);
-            Integer userId = getUserIdFromToken(token);
+            long userId = getUserIdFromToken(token);
             String username = claims.getSubject();
             String roleName = claims.get(CLAIM_KEY_AUTHORITIES).toString();
             WltRole role = WltRole.builder().name(roleName).build();
-
-            userDetail = new WltUser(userId, username, role, "");
+            userDetail = new WltUser((int) userId, username, role, "");
         } catch (Exception e) {
             userDetail = null;
         }
-        log.info("userId:" + userDetail);
         return userDetail;
     }
 
-    public Integer getUserIdFromToken(String token) {
-        Integer userId;
+    public long getUserIdFromToken(String token) {
+        long userId;
         try {
             final Claims claims = getClaimsFromToken(token);
-            userId = (Integer) claims.get(CLAIM_KEY_USER_ID);
+            userId = Long.parseLong(String.valueOf(claims.get(CLAIM_KEY_USER_ID)));
         } catch (Exception e) {
             userId = 0;
         }
@@ -146,7 +146,7 @@ public class JwtUtils {
         Map<String, Object> claims = generateClaims(userDetail);
         // 只授于更新 token 的权限
         String roles[] = new String[]{JwtUtils.ROLE_REFRESH_TOKEN};
-        claims.put(CLAIM_KEY_AUTHORITIES, JSONObject.toJSON(roles));
+        claims.put(CLAIM_KEY_AUTHORITIES, gson.toJson(roles));
         return generateRefreshToken(userDetail.getUsername(), claims);
     }
 

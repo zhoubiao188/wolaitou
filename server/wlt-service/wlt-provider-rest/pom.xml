@@ -13,7 +13,7 @@
     <packaging>pom</packaging>
     <modules>
         <module>wlt-provider-main</module>
-        <module>wlt-provider-swiper</module>
+        <module>wlt-provider-kameng</module>
     </modules>
 
 </project>

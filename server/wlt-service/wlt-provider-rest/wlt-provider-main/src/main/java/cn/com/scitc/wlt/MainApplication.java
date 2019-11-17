@@ -7,12 +7,14 @@
 
 package cn.com.scitc.wlt;
 
+import com.ctrip.framework.apollo.spring.annotation.EnableApolloConfig;
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.netflix.eureka.EnableEurekaClient;
 
 @EnableEurekaClient
+@EnableApolloConfig
 @MapperScan("cn.com.scitc.wlt.mapper")
 @SpringBootApplication
 public class MainApplication {

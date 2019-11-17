@@ -3,19 +3,22 @@ package cn.com.scitc.wlt.model;
 import java.io.Serializable;
 import java.util.*;
 
+import com.alibaba.fastjson.JSON;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.google.gson.Gson;
 import lombok.Data;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.Transient;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
 
 import javax.validation.constraints.NotEmpty;
-import javax.validation.constraints.NotNull;
 
 @Data
 public class WltUser implements UserDetails,  Serializable {
+
     /**
     * 用户唯一id
     */
@@ -80,6 +83,8 @@ public class WltUser implements UserDetails,  Serializable {
 
     private  WltRole role;
 
+    private List<WltRole> wltRoles;
+
 
     public WltUser() {
     }
@@ -109,11 +114,15 @@ public class WltUser implements UserDetails,  Serializable {
 
     //返回分配给用户的角色列表
     @Override
+    @JsonIgnore
     public Collection<? extends GrantedAuthority> getAuthorities() {
         List<GrantedAuthority> authorities = new ArrayList<>();
+        System.out.println(role.getName());
         authorities.add(new SimpleGrantedAuthority(role.getName()));
         return authorities;
     }
+
+
     
     @Override
     public String getUsername() {
@@ -135,6 +144,7 @@ public class WltUser implements UserDetails,  Serializable {
 
     //账户是否未被锁
     @Override
+    @JsonIgnore
     public boolean isAccountNonLocked() {
         return true;
     }

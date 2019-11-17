@@ -1,99 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="CompilerConfiguration">
-    <resourceExtensions />
-    <wildcardResourcePatterns>
-      <entry name="!?*.java" />
-      <entry name="!?*.form" />
-      <entry name="!?*.class" />
-      <entry name="!?*.groovy" />
-      <entry name="!?*.scala" />
-      <entry name="!?*.flex" />
-      <entry name="!?*.kt" />
-      <entry name="!?*.clj" />
-      <entry name="!?*.aj" />
-    </wildcardResourcePatterns>
     <annotationProcessing>
-      <profile default="true" name="Default" enabled="false">
-        <processorPath useClasspath="true" />
-      </profile>
-      <profile default="false" name="Annotation profile for wlt-swiper-consumer" enabled="true">
+      <profile name="Maven default annotation processors profile" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <processorPath useClasspath="true" />
-        <module name="wlt-swiper-consumer" />
-      </profile>
-      <profile default="false" name="Annotation profile for wlt-gateway" enabled="true">
-        <sourceOutputDir name="target/generated-sources/annotations" />
-        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
-        <outputRelativeToContentRoot value="true" />
-        <processorPath useClasspath="true" />
-        <module name="wlt-gateway" />
-      </profile>
-      <profile default="false" name="Annotation profile for wlt-eureka" enabled="true">
-        <sourceOutputDir name="target/generated-sources/annotations" />
-        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
-        <outputRelativeToContentRoot value="true" />
-        <processorPath useClasspath="true" />
-        <module name="wlt-eureka" />
-      </profile>
-      <profile default="false" name="Annotation profile for wlt-provider-main" enabled="true">
-        <sourceOutputDir name="target/generated-sources/annotations" />
-        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
-        <outputRelativeToContentRoot value="true" />
-        <processorPath useClasspath="true" />
+        <module name="wlt-sentinel-dashboard" />
         <module name="wlt-provider-main" />
-      </profile>
-      <profile default="false" name="Annotation profile for wlt-config-repo" enabled="true">
-        <sourceOutputDir name="target/generated-sources/annotations" />
-        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
-        <outputRelativeToContentRoot value="true" />
-        <processorPath useClasspath="true" />
-        <module name="wlt-config-repo" />
-      </profile>
-      <profile default="false" name="Annotation profile for wlt-monitor" enabled="true">
-        <sourceOutputDir name="target/generated-sources/annotations" />
-        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
-        <outputRelativeToContentRoot value="true" />
-        <processorPath useClasspath="true" />
+        <module name="wlt-product-consumer" />
         <module name="wlt-monitor" />
-      </profile>
-      <profile default="false" name="Annotation profile for wlt-common" enabled="true">
-        <sourceOutputDir name="target/generated-sources/annotations" />
-        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
-        <outputRelativeToContentRoot value="true" />
-        <processorPath useClasspath="true" />
+        <module name="wlt-help-consumer" />
+        <module name="wlt-consumer-user" />
+        <module name="wlt-gateway" />
+        <module name="wlt-eureka" />
+        <module name="wlt-swiper-consumer" />
+        <module name="common-extends-service" />
+        <module name="sentinel-dashboard" />
+        <module name="wlt-provider-kameng" />
         <module name="wlt-common" />
       </profile>
-      <profile default="false" name="Annotation profile for wlt-consumer-user" enabled="true">
-        <sourceOutputDir name="target/generated-sources/annotations" />
-        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
-        <outputRelativeToContentRoot value="true" />
-        <processorPath useClasspath="true" />
-        <module name="wlt-consumer-user" />
-      </profile>
-      <profile default="false" name="Annotation profile for common-extends-service" enabled="true">
-        <sourceOutputDir name="target/generated-sources/annotations" />
-        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
-        <outputRelativeToContentRoot value="true" />
-        <processorPath useClasspath="true" />
-        <module name="common-extends-service" />
-      </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel target="1.8">
+    <bytecodeTargetLevel>
       <module name="common-extends-service" target="1.8" />
+      <module name="sentinel-dashboard" target="1.8" />
       <module name="server" target="1.8" />
+      <module name="wlt-apollo-repo" target="1.8" />
       <module name="wlt-common" target="1.8" />
-      <module name="wlt-config-repo" target="1.8" />
       <module name="wlt-consumer-user" target="1.8" />
       <module name="wlt-eureka" target="1.8" />
       <module name="wlt-gateway" target="1.8" />
+      <module name="wlt-help-consumer" target="1.8" />
       <module name="wlt-monitor" target="1.8" />
+      <module name="wlt-product-consumer" target="1.8" />
+      <module name="wlt-provider-kameng" target="1.8" />
       <module name="wlt-provider-main" target="1.8" />
       <module name="wlt-provider-rest" target="1.8" />
+      <module name="wlt-sentinel-dashboard" target="1.8" />
       <module name="wlt-service" target="1.8" />
       <module name="wlt-swiper-consumer" target="1.8" />
     </bytecodeTargetLevel>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="common-extends-service" options="-parameters" />
+      <module name="sentinel-dashboard" options="-parameters" />
+      <module name="wlt-apollo-repo" options="-parameters" />
+      <module name="wlt-common" options="-parameters" />
+      <module name="wlt-consumer-user" options="-parameters" />
+      <module name="wlt-eureka" options="-parameters" />
+      <module name="wlt-gateway" options="-parameters" />
+      <module name="wlt-help-consumer" options="-parameters" />
+      <module name="wlt-monitor" options="-parameters" />
+      <module name="wlt-product-consumer" options="-parameters" />
+      <module name="wlt-provider-kameng" options="-parameters" />
+      <module name="wlt-provider-main" options="-parameters" />
+      <module name="wlt-sentinel-dashboard" options="-parameters" />
+      <module name="wlt-swiper-consumer" options="-parameters" />
+    </option>
   </component>
 </project>

@@ -3,6 +3,7 @@
     <my-header></my-header>
     <home-swiper></home-swiper>
     <home-produce></home-produce>
+     <router-view></router-view>
   </div>
 </template>
 

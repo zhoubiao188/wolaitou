@@ -20,7 +20,8 @@ public class LoginUserUtil {
     private static final Pattern EMAIL_PATTERN = Pattern.compile(EMAIL_REGEX);
 
     public static WltUser load() {
-        Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        Object principal = SecurityContextHolder.getContext().
+                getAuthentication().getPrincipal();
 
         if (principal != null && principal instanceof WltUser) {
             return (WltUser) principal;
@@ -36,6 +37,7 @@ public class LoginUserUtil {
 
         return user.getId();
     }
+
 
     /**
      * 验证手机号码

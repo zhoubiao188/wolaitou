@@ -184,4 +184,16 @@
 </set>
 where id = #{id,jdbcType=INTEGER}
   </update>
+    <select id="getUserList" resultMap="BaseResultMap">
+      select * from wlt_user
+    </select>
+    <update id="updateStatus">
+      update wlt_user
+      <set>
+        <if test="status!=null">
+          status = #{status,jdbcType=INTEGER}
+        </if>
+      </set>
+      where id = #{id,jdbcType=INTEGER}
+    </update>
 </mapper>

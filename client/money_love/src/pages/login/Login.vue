@@ -23,11 +23,12 @@
               <p class="pass-form-item">
                 <input v-model="p_password" type="password" class="pass-text-input focus_" placeholder="密码">
               </p>
-              <p class="pass-form-item pass-form-item-verifyCode">
+              <!-- 验证码接口 -->
+              <!-- <p class="pass-form-item pass-form-item-verifyCode">
                 <input v-model="p_verifyCode" type="text" class="pass-text-input focus_ pass-text-input-verifyCode" placeholder="验证码"/>
                 <span class="pass-verifyCode"></span>
                 <span class="pass-change-verifyCode">换一张</span>
-              </p>
+              </p> -->
               <div class="pass-form-item pass-form-item-memberPass">
                 <input type="checkbox" class="pass-checkbox-input pass-checkbox-memberPass"/>
                 <label>下次自动登录</label>
@@ -35,13 +36,13 @@
               <button @click="hanldePLogin" class="login_btn">登录</button>
                 <div @click="login=4" :class="{active:login==4}" class="pass-fgtpwd pass-link">忘记密码?</div>
                 <!-- 当login==1的时候显示短信登录按钮 -->
-                <div @click="login=1"  class="pass-sms-btn pass-link">短信快捷登录</div>
+                <div @click="handleClickSSo"  class="pass-sms-btn pass-link">第三方快捷登陆</div>
               <div class="tang-pass-footerBar">
                 <div @click="login=2" :class="{active:login==2}" class="tang-pass-footerBarQrcode">注册账号</div>
               </div>
               </div>
               <!-- 当login ==2 的时候现实手机登陆 -->
-                <div v-show="login==1" class="_login2">
+                <!-- <div v-show="login==1" class="_login2">
                 <p class="pass-form-item pass-form-item-userName">
                   <input v-model="phone_username" type="text" class="pass-text-input focus_ pass-text-input-userName"  placeholder="用户名"/>
                 </p>
@@ -57,7 +58,7 @@
                 <div @click="login=2" :class="{active:login==2}" class="tang-pass-footerBarQrcode">注册账号</div>
               </div>
                 </div>
-               </div>
+               </div> -->
                <!-- 当login ==2 当时候现实注册 -->
                 <div v-show="login==2" class="_register">
                   <p class="pass-form-item pass-form-item-userName">
@@ -73,9 +74,9 @@
                    <!-- 注册发送 -->
                    <div class="pass-form-item pass-form-item-smsVerifyCode">
                    <input v-model="send_verifyCode" type="text" class="pass-text-input focus_ pass-text-input-smsVerifyCode" placeholder="验证码"/>
-                   <button class="pass-item-timer">发送验证码</button>
+                   <button  @click="sendCode" class="pass-item-timer">{{getMobileCodeText()}}</button>
                    </div>
-                  <button @click="handleRegister" class="login_btn2 login_height">注册</button>
+                    <button @click="handleRegister" class="login_btn2 login_height">注册</button>
                   <!-- 当login == 0 现实普通登陆 -->
                    <div @click="login=4" :class="{active:login==4}" class="pass-fgtpwd pass-link">忘记密码?</div>
                   <div @click="login=0"  class="pass-sms-btn pass-link">用户名密码登陆</div>
@@ -83,7 +84,7 @@
                 <!-- 当login ==4 的时候显示找回密码 -->
                 <div v-show="login==4" class="process">
                   <p class="pass-form-item">
-                  <input v-model="retrieve_number" type="text" class="pass-text-input focus_ pwd1" placeholder="手机号">
+                  <input v-model="send_number" type="text" class="pass-text-input focus_ pwd1" placeholder="手机号">
                   </p>
                   <!-- 新密码 -->
                    <p class="pass-form-item">
@@ -96,16 +97,20 @@
                   <!-- 忘记密码发送验证码 -->
                   <div class="pass-form-item pass-form-item-smsVerifyCode">
                    <input v-model="retrieve_verifyCode" type="text" class="pass-text-input focus_ pass-text-input-smsVerifyCode" placeholder="验证码"/>
-                   <button class="pass-item-timer">发送验证码</button>
+                   <button @click="sendCode" class="pass-item-timer">{{getMobileCodeText()}}</button>
                    </div>
-                   <!-- 提交到后台 -->
+                   <!-- 提交修改密码到后台 -->
                   <button @click="handleRetrievePwd" class="login_btn2 login_height">提交</button>
+                  <div class="tang-pass-footerBar">
+                    <div @click="login=0" :class="{active:login==0}" class="tang-pass-footerBarQrcode">登陆</div>
+                </div>
                 </div>
             </div>
           </div>
         </div>
       </div>
     </div>
+      <home-footer/>
   </div>
 </template>
 
@@ -113,21 +118,22 @@
 export default {
   name: 'Login',
   components: {
-    MyHeader: () => import('../home/MyHeader')
+    MyHeader: () => import('../home/MyHeader'),
+    HomeFooter: () => import('../home/components/HomeFooter')
   },
   data () {
     return {
+      /**
+       * 验证码参数
+       */
+      phoneNumber: '',
+      wait_timer: false,
       /**
        *获取普通登陆获取表单参数
        */
       p_username: '',
       p_password: '',
       p_verifyCode: '',
-      /**
-       *获取手机号登陆表单参数
-       */
-      phone_username: '',
-      phone_verifyCode: '',
       /**
        *获取通过手机号注册表单参数
        */
@@ -139,7 +145,6 @@ export default {
       /**
        *获取通过手机号找回密码表单参数
        */
-      retrieve_number: '',
       retrieve_newPwd: '',
       retrieve_cofPwd: '',
       retrieve_verifyCode: '',
@@ -151,9 +156,101 @@ export default {
      *普通登陆
      */
     hanldePLogin () {
-      console.log(1, this.p_username)
-      console.log(2, this.p_password)
-      console.log(3, this.p_verifyCode)
+      const params = {
+        username: this.p_username,
+        password: this.p_password
+      }
+      this.postRequest('/user/api/user/login', params).then(res => {
+        if (res.data.message === '服务实例未启动') {
+          this.Message({
+            showClose: true,
+            message: '服务实例未启动',
+            type: 'error'
+          })
+        }
+        if (res.data.data.data.token != null) {
+          let name = res.data.data.data.data.name
+          let token = res.data.data.data.token
+          /**
+           * 登陆成功将login_username和token存入sessionStorage
+           */
+          sessionStorage.setItem('login_username', name)
+          sessionStorage.setItem('token', token)
+          this.$router.push('/')
+          /**
+           * 将用户信息存入到vuex
+           */
+          // this.$store.dispatch('setUserInfo', res.data.data.data.data.name)
+          // this.$store.dispatch('setUserToken', res.data.data.data.token)
+        }
+        if (res.data.data.data.code === 500 || res.data.data.data.code === 400) {
+          this.Message({
+            showClose: true,
+            message: res.data.data.data.message,
+            type: 'warning'
+          })
+        }
+      })
+    },
+    /**
+     * 发送验证码倒计时
+     */
+    sendCode () {
+      const params = {
+        telephone: this.send_number
+      }
+      if (this.wait_timer > 0) {
+        return false
+      } else {
+        this.wait_timer = 59
+        let that = this
+        let timerInterval = setInterval(() => {
+          if (that.wait_timer > 0) {
+            that.wait_timer--
+          } else {
+            clearInterval(timerInterval)
+          }
+        }, 1000)
+        this.postRequest('/user/api/user/sms/code', params).then(res => {
+          if (res.data.message === '服务实例未启动') {
+            this.wait_timer = false
+            this.Message({
+              showClose: true,
+              message: '服务实例未启动',
+              type: 'error'
+            })
+          }
+          if (res.data.data.data.code === 200) {
+            this.Message({
+              showClose: true,
+              message: '短信发送成功',
+              type: 'success'
+            })
+          }
+          if (res.data.data.data.code === 400) {
+            this.Message({
+              showClose: true,
+              message: res.data.data.data.message,
+              type: 'warning'
+            })
+            this.wait_timer = false
+          }
+        })
+      }
+    },
+    /**
+     * 发送验证码后替换发送按钮文本
+     */
+    getMobileCodeText () {
+      if (this.wait_timer > 0) {
+        return this.wait_timer + 's秒后获取'
+      }
+      if (this.wait_timer === 0) {
+        return '重新获取'
+      }
+      if (this.wait_timer === false) {
+        return '获取验证码'
+      }
     },
     /**
      *手机号登陆
@@ -166,19 +263,94 @@ export default {
      *通过手机号码注册
      */
     handleRegister () {
-      console.log(1, this.send_username)
-      console.log(2, this.send_number)
-      console.log(3, this.send_pwd)
-      console.log(4, this.send_verifyCode)
+      const params = {
+        password: this.send_pwd,
+        phoneNumber: this.send_number,
+        name: this.send_username,
+        code: this.send_verifyCode
+      }
+      this.postRequest('/user/api/user/register', params).then(res => {
+        if (res.data.message === '服务实例未启动') {
+          this.Message({
+            showClose: true,
+            message: '服务实例未启动',
+            type: 'error'
+          })
+        }
+        if (res.data.data.data.code === 200) {
+          this.Message({
+            showClose: true,
+            message: res.data.data.data.message,
+            type: 'success'
+          })
+          this.login = 0
+        }
+        if (res.data.data.data.code === 400) {
+          this.Message({
+            showClose: true,
+            message: res.data.data.data.message,
+            type: 'warning'
+          })
+        }
+      })
     },
     /**
      *通过手机号找回密码
      */
     handleRetrievePwd () {
-      console.log(1, this.retrieve_number)
-      console.log(2, this.retrieve_newPwd)
-      console.log(3, this.retrieve_cofPwd)
-      console.log(4, this.retrieve_verifyCode)
+      const params = {
+        phoneNumber: this.send_number,
+        password: this.retrieve_cofPwd,
+        code: this.retrieve_verifyCode
+      }
+      if (this.retrieve_newPwd === this.retrieve_cofPwd) {
+        const rLoading = this.openLoading()
+        this.putRequest('/user/api/user/updatePasswordByPhone', params).then(res => {
+          if (res.data.message === '服务实例未启动') {
+            this.Message({
+              showClose: true,
+              message: '服务实例未启动',
+              type: 'error'
+            })
+          }
+          if (res.data.data.data.code === 500) {
+            rLoading.close()
+            this.Message({
+              showClose: true,
+              message: res.data.data.data.message,
+              type: 'warning'
+            })
+          }
+          if (res.data.data.data.code === 200) {
+            rLoading.close()
+            this.Message({
+              showClose: true,
+              message: res.data.data.data.message,
+              type: 'success'
+            })
+            this.login = 0
+          }
+          if (res.data.data.data.code === 400) {
+            rLoading.close()
+          }
+        })
+      } else {
+        this.Message({
+          showClose: true,
+          message: '两次输入的密码不一致',
+          type: 'warning'
+        })
+      }
+    },
+    /**
+     * 第三方登陆实现
+     */
+    handleClickSSo () {
+      this.Message({
+        showClose: true,
+        message: '第三方登陆暂时未开通',
+        type: 'warning'
+      })
     }
   }
 }
@@ -275,7 +447,6 @@ export default {
     position: relative
     z-index: 17
     display: block
-    height: 20px
     line-height: 20px
     width: 300px
     font-size: 12px
@@ -429,4 +600,7 @@ export default {
     color: #2e82ff
     font-size: 12px
   }
+  .login
+    height: auto
+    width: auto
 </style>

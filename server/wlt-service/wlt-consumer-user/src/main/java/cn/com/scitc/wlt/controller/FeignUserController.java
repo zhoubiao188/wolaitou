@@ -9,7 +9,6 @@ package cn.com.scitc.wlt.controller;
 
 import cn.com.scitc.wlt.service.FeignUserService;
 import cn.com.scitc.wlt.vo.ApiResponse;
-import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,25 +21,20 @@ import java.util.Map;
 public class FeignUserController {
     public final FeignUserService userService;
 
-    public final CircuitBreakerRegistry circuitBreakerRegistry;
 
-
-    public FeignUserController(FeignUserService userService, CircuitBreakerRegistry circuitBreakerRegistry) {
-        this.circuitBreakerRegistry = circuitBreakerRegistry;
+    public FeignUserController(FeignUserService userService) {
         this.userService = userService;
     }
 
-
     @RequestMapping(value = "/login",method = RequestMethod.POST)
     public ApiResponse login (@RequestBody Map<String,String> map) {
-      Object result = userService.login(map);
-      return ApiResponse.ofSuccess( result );
+        Object result = userService.login(map);
+      return ApiResponse.ofSuccess(result);
     }
-
 
     @RequestMapping(value = "/sms/code", method = RequestMethod.POST)
     public ApiResponse smsCode (@RequestBody Map<String,String> map) {
-      Object result = userService.smsCode(map);
+        Object result = userService.smsCode(map);
       return ApiResponse.ofSuccess(result);
     }
 

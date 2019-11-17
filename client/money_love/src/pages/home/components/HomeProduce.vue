@@ -7,20 +7,22 @@
          <span class="recom_one_title">推荐产品</span>
       </div>
       <ul class="day_recom">
-        <li v-for="(item,index,key) in list_produce" :key="key" class="list_produce_money">
-          <em class="hot_tag">{{item.tag}}</em>
+        <li v-for="item in resultData" :key="item.id" class="list_produce_money">
+          <em class="hot_tag">{{item.hot_tag}}</em>
           <p class="f_name">
-            <span>{{item.title}}</span>
+            <span>{{item.productName}}</span>
           </p>
-          <p class="r_num f_red">{{item.interest}}<i class="mark">%</i>
+          <p class="r_num f_red">{{item.moeny_roa}}<i class="mark">%</i>
           </p>
           <p class="desc">{{item.min_title}}</p>
           <div class="character">
-           <span class="min_tag" v-for="(items,index) in item.min_tag" :key="index">{{items}}</span>
+           <span class="min_tag">{{item.riskEvaluation}}</span>
+           <span class="min_tag">{{item.publishBank}}</span>
+           <span class="min_tag">{{item.startMoney}}</span>
           </div>
-          <div class="btn_wrap" v-for="(urls,index) in item.show_produce" :key="index">
+          <div class="btn_wrap">
             <div class="btn_a">
-              <router-link  tag="li" :to="{path: urls.click_url}">{{urls.name}}</router-link>
+             <span @click="showProduct(item.productId)">{{item.btn_name}}</span>
             </div>
           </div>
         </li>
@@ -50,6 +52,7 @@ export default {
   },
   data () {
     return {
+      resultData: [],
       bg: {
         backgroundImage: 'url(' + require('@/assets/img/money_logo.png') + ')',
         backgroundRepeat: 'no-repeat',
@@ -100,42 +103,41 @@ export default {
         id: '010',
         name: '招商基金',
         backgroundPosition: '0 -420px'
-      }],
-      list_produce: [{
-        id: '001',
-        tag: '今日热门',
-        title: '太平养老颐养66',
-        interest: '3.5920',
-        min_title: '近日七年化',
-        min_tag: ['保险', '中风险', '1千元起购'],
-        show_produce: [{
-          name: '查看产品详情',
-          click_url: '/order'
-        }]
-      }, {
-        id: '001',
-        tag: '今日热门',
-        title: '太平养老颐养66',
-        interest: '3.5920',
-        min_title: '近日七年化',
-        min_tag: ['保险', '中风险', '1千元起购'],
-        show_produce: [{
-          name: '查看产品详情',
-          click_url: '/order'
-        }]
-      }, {
-        id: '001',
-        tag: '今日热门',
-        title: '太平养老颐养66',
-        interest: '3.5920',
-        min_title: '近日七年化',
-        min_tag: ['保险', '中风险', '1千元起购'],
-        show_produce: [{
-          name: '查看产品详情',
-          click_url: '/order'
-        }]
       }]
     }
+  },
+  methods: {
+    getTopThree () {
+      this.getRequest('/product/api/product/select/TopThree').then(res => {
+        let result = res.data.data.data
+        let arr = []
+        if (result.code === 200) {
+          result.data.forEach(r => {
+            let moneyRoa = r.moneyRoa
+            let result1 = moneyRoa.replace(/[^\d.]/g, '')
+            arr.push({
+              id: r.id,
+              productId: r.productId,
+              moeny_roa: result1,
+              productName: r.productName,
+              publishBank: r.publishBank,
+              riskEvaluation: r.riskEvaluation,
+              startMoney: r.startMoney,
+              hot_tag: '今日热门',
+              min_title: '近日七年化',
+              btn_name: '查看产品详情'
+            })
+          })
+          this.resultData = arr
+        }
+      })
+    },
+    showProduct (id) {
+      this.$router.push({ path: `/detail/${id}` })
+    }
+  },
+  mounted () {
+    this.getTopThree()
   }
 }
 </script>
@@ -223,6 +225,7 @@ export default {
     height: 40px
     line-height: 40px
     border-radius: 4px
+    cursor: pointer
   .agency_bank
     width: 1200px
     height: 300px
