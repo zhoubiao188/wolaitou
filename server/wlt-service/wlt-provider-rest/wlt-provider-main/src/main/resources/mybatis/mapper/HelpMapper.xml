@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.com.scitc.wlt.mapper.HelpMapper">
+  <resultMap id="BaseResultMap" type="cn.com.scitc.wlt.model.Help">
+    <!--@mbg.generated-->
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="question_type" jdbcType="VARCHAR" property="questionType" />
+    <result column="question_list_title" jdbcType="VARCHAR" property="questionListTitle" />
+    <result column="question_list_answer" jdbcType="VARCHAR" property="questionListAnswer" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="last_update_time" jdbcType="TIMESTAMP" property="lastUpdateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, question_type, question_list_title, question_list_answer, create_time, last_update_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from help
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    <!--@mbg.generated-->
+    delete from help
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="cn.com.scitc.wlt.model.Help" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into help (question_type, question_list_title, 
+      question_list_answer, create_time, last_update_time
+      )
+    values (#{questionType,jdbcType=VARCHAR}, #{questionListTitle,jdbcType=VARCHAR}, 
+      #{questionListAnswer,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{lastUpdateTime,jdbcType=TIMESTAMP}
+      )
+  </insert>
+  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="cn.com.scitc.wlt.model.Help" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into help
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="questionType != null">
+        question_type,
+      </if>
+      <if test="questionListTitle != null">
+        question_list_title,
+      </if>
+      <if test="questionListAnswer != null">
+        question_list_answer,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="lastUpdateTime != null">
+        last_update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="questionType != null">
+        #{questionType,jdbcType=VARCHAR},
+      </if>
+      <if test="questionListTitle != null">
+        #{questionListTitle,jdbcType=VARCHAR},
+      </if>
+      <if test="questionListAnswer != null">
+        #{questionListAnswer,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdateTime != null">
+        #{lastUpdateTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="cn.com.scitc.wlt.model.Help">
+    <!--@mbg.generated-->
+    update help
+    <set>
+      <if test="questionType != null">
+        question_type = #{questionType,jdbcType=VARCHAR},
+      </if>
+      <if test="questionListTitle != null">
+        question_list_title = #{questionListTitle,jdbcType=VARCHAR},
+      </if>
+      <if test="questionListAnswer != null">
+        question_list_answer = #{questionListAnswer,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastUpdateTime != null">
+        last_update_time = #{lastUpdateTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="cn.com.scitc.wlt.model.Help">
+    <!--@mbg.generated-->
+    update help
+    set question_type = #{questionType,jdbcType=VARCHAR},
+      question_list_title = #{questionListTitle,jdbcType=VARCHAR},
+      question_list_answer = #{questionListAnswer,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      last_update_time = #{lastUpdateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+    <select id="findAllByType" resultMap="BaseResultMap">
+      select h.id, h.question_list_title, h.question_list_answer from help h where h.question_type = #{questionType,jdbcType=VARCHAR}
+    </select>
+</mapper>

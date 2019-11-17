@@ -7,10 +7,10 @@
 
 package cn.com.scitc.wlt.service.swiper.impl;
 
-import cn.com.scitc.wlt.mapper.SwiperMapper;
-import cn.com.scitc.wlt.model.Swiper;
 import cn.com.scitc.wlt.service.swiper.SwiperService;
 import cn.com.scitc.wlt.util.LoginUserUtil;
+import cn.com.scitc.wlt.mapper.SwiperMapper;
+import cn.com.scitc.wlt.model.Swiper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

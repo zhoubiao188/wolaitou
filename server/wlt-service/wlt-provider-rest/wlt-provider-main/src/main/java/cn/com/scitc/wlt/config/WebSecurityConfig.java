@@ -14,7 +14,6 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.config.BeanIds;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -42,13 +41,13 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
         return new BCryptPasswordEncoder();
     }
 
-    private  JwtAuthenticationEntryPoint unauthorizedHandler; //jwt认证切入点
+    private JwtAuthenticationEntryPoint unauthorizedHandler; //jwt认证切入点
 
     private  AccessDeniedHandler accessDeniedHandler;//设置访问头
 
     private  UserDetailsService CustomUserDetailsService;//当前登录用户信息
 
-    private  JwtAuthenticationTokenFilter authenticationTokenFilter;//jwt认证过滤器
+    private JwtAuthenticationTokenFilter authenticationTokenFilter;//jwt认证过滤器
 
     @Autowired
     public WebSecurityConfig(JwtAuthenticationEntryPoint unauthorizedHandler,
@@ -65,7 +64,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     public void configureAuthentication(AuthenticationManagerBuilder authenticationManagerBuilder) throws Exception {
         authenticationManagerBuilder
                 // 设置UserDetailsService
-                .userDetailsService(CustomUserDetailsService)
+                .userDetailsService(this.CustomUserDetailsService)
                 // 使用BCrypt进行密码的hash
                 .passwordEncoder(passwordEncoder());
     }
@@ -87,26 +86,21 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
                 .antMatchers("/api/admin/upload",
                         "/api/admin/addSwiper").hasRole("ADMIN")
                 // 对于获取token的rest api要允许匿名访问
-                .antMatchers("/api/user/login", "/api/user/register",
-                        "/api/user/sms/code","/api/user/updatePasswordByPhone","/api/admin/getAllSwiper", "/error/**").permitAll()
+                .antMatchers("/api/user/login", "/api/user/register", "/api/user/sms/code","/api/user/updatePasswordByPhone",
+                        "/api/admin/helpAll", "/api/admin/getUser/All","/api/admin/getAllSwiper","/api/product/**","/order/alipay_callback/**", "/error/**").permitAll()
                 // 除上面外的所有请求全部需要鉴权认证
                 .anyRequest().authenticated();
 
-        // 禁用缓存
-        httpSecurity.headers().cacheControl();
-
         // 添加JWT filter
+        httpSecurity.headers().cacheControl();
         httpSecurity
                 .addFilterBefore(authenticationTokenFilter, UsernamePasswordAuthenticationFilter.class);
     }
 
-    @Bean(name = BeanIds.AUTHENTICATION_MANAGER)
+    @Bean
     @Override
     public AuthenticationManager authenticationManagerBean() throws Exception {
         return super.authenticationManagerBean();
     }
-
-
-
 
 }

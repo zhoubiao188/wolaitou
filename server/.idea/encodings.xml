@@ -2,15 +2,18 @@
 <project version="4">
   <component name="Encoding">
     <file url="file://$PROJECT_DIR$" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/wlt-config-repo" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/wlt-eureka" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/wlt-gateway" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/wlt-monitor" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/wlt-sentinel-dashboard" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/wlt-service" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/wlt-service/common-extends-service" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/wlt-service/wlt-common" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/wlt-service/wlt-consumer-user" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/wlt-service/wlt-help-consumer" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/wlt-service/wlt-product-consumer" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/wlt-service/wlt-provider-rest" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/wlt-service/wlt-provider-rest/wlt-provider-kameng" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/wlt-service/wlt-provider-rest/wlt-provider-main" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/wlt-service/wlt-swiper-consumer" charset="UTF-8" />
     <file url="PROJECT" charset="UTF-8" />

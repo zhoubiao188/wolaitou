@@ -17,6 +17,8 @@
         <module>common-extends-service</module>
         <module>wlt-provider-rest</module>
         <module>wlt-swiper-consumer</module>
+        <module>wlt-help-consumer</module>
+        <module>wlt-product-consumer</module>
     </modules>
     <packaging>pom</packaging>
 

@@ -76,5 +76,16 @@
   <select id="findRoleById" resultMap="BaseResultMap">
     select * from wlt_role where user_id = #{userId,jdbcType=INTEGER}
   </select>
-
+    <select id="findByUserIdRoleName" resultMap="BaseResultMap">
+      select r.user_id, r.name from wlt_role r where r.user_id = #{userId,jdbcType=INTEGER}
+    </select>
+    <update id="updateRoleName">
+      update wlt_role
+      <set>
+        <if test="name != null">
+          name = #{name,jdbcType=VARCHAR},
+        </if>
+      </set>
+      where user_id = #{userId,jdbcType=INTEGER,jdbcType=INTEGER}
+    </update>
 </mapper>

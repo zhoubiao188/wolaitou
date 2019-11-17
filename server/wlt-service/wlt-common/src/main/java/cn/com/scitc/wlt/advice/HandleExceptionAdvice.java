@@ -18,7 +18,7 @@ import javax.servlet.http.HttpServletRequest;
 public class HandleExceptionAdvice  {
     @ExceptionHandler(value = HandleException.class)
     public CommonResponse handlerException(HttpServletRequest request,
-                                                   HandleException ex) {
+                                           HandleException ex) {
         CommonResponse<String> response = new CommonResponse<>(-1, "business error");
 
         response.setData(ex.getMessage());

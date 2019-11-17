@@ -10,7 +10,7 @@ package cn.com.scitc.wlt.auth;
 import cn.com.scitc.wlt.mapper.WltRoleMapper;
 import cn.com.scitc.wlt.model.WltRole;
 import cn.com.scitc.wlt.model.WltUser;
-import cn.com.scitc.wlt.service.UserService;
+import cn.com.scitc.wlt.service.user.UserService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;

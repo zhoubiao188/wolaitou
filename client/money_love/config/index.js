@@ -10,7 +10,43 @@ module.exports = {
     // Paths
     assetsSubDirectory: 'static',
     assetsPublicPath: '/',
-    proxyTable: {},
+    proxyTable: {
+      '/user': {
+        target: 'http://127.0.0.1:9000/eureka-client-wlt-consumer-user/wlt-consumer-user/wlt-provider-main',
+        changeOrigin: true,
+        pathRewrite: {
+          '^/user': '/'
+        }
+      },
+      '/swiper': {
+        target: 'http://127.0.0.1:9000/eureka-client-wlt-swiper-consumer/wlt-swiper-consumer/wlt-provider-main',
+        changeOrigin: true,
+        pathRewrite: {
+          '^/swiper': '/'
+        }
+      },
+      '/help': {
+        target: 'http://127.0.0.1:9000/eureka-client-wlt-help-consumer/wlt-help-consumer/wlt-provider-main',
+        changeOrigin: true,
+        pathRewrite: {
+          '^/help': '/'
+        }
+      },
+      '/product': {
+        target: 'http://127.0.0.1:9000/wlt-product-consumer/wlt-provider-main',
+        changeOrigin: true,
+        pathRewrite: {
+          '^/product': '/'
+        }
+      },
+      '/alipay': {
+        target: 'http://127.0.0.1:9000/eureka-client-wlt-provider-main/wlt-provider-main',
+        changeOrigin: true,
+        pathRewrite: {
+          '^/alipay': '/'
+        }
+      }
+    },
 
     // Various Dev Server settings
     host: 'localhost', // can be overwritten by process.env.HOST

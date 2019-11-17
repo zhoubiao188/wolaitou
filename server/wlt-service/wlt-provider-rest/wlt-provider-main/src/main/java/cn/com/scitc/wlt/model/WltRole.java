@@ -1,21 +1,15 @@
 package cn.com.scitc.wlt.model;
 
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
+@AllArgsConstructor
+@NoArgsConstructor
 @Builder
 public class WltRole {
-
-    public WltRole() {
-    }
-
-
-    public WltRole(Integer id, Integer userId, String name) {
-        this.id = id;
-        this.userId = userId;
-        this.name = name;
-    }
 
     private Integer id;
 
@@ -28,4 +22,5 @@ public class WltRole {
     * 用户角色名
     */
     private String name;
+
 }

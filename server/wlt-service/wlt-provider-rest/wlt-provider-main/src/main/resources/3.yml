@@ -1,0 +1,108 @@
+mybatis:
+  config-location: classpath:mybatis/mybatis-config.xml
+  mapper-locations: classpath:mybatis/mapper/*.xml
+  type-aliases-package: cn.com.scitc.wlt.model
+
+spring:
+  application:
+    name: eureka-client-wlt-provider-main
+  # 缓存使用redis
+  cache:
+    type: redis
+  redis:
+    database: 0
+    host: 127.0.0.1
+    port: 6379
+    password:
+    timeout: 5000
+    jedis:
+      pool:
+        max-active: 8
+        max-wait: 5000
+        max-idle: 8
+        min-idle: 1
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/_wlt?serverTimezone=GMT%2B8&autoReconnect=true
+    username: root
+    password: root
+    # tomcat 配置
+    tomcat:
+      max-active: 10
+      min-idle: 5
+      initial-size: 2
+# mapper日志
+logging:
+  level:
+    cn.com.scitc.wlt.mapper: debug
+# 默认端口
+server:
+  port: 7000
+  # 根路径
+  servlet:
+    context-path: /wlt-provider-main
+  max-http-header-size: 20480
+
+# 注册到eureka注册中心
+eureka:
+  client:
+    service-url:
+      defaultZone: http://server1:8000/eureka/
+# jwt 配置
+
+wlt:
+  jwt:
+    header: Authorization
+    secret: mySecret
+    expiration: 86400
+    tokenHead: "Bearer "
+# 阿里云短信平台
+aliyun:
+  sms:
+    accessKey: LTAIxFi41qGbuKy2
+    accessKeySecret: u0mNgxKk7g6opj48wBtbLoRXDTiPuX
+    template:
+      code: SMS_137670645
+
+# 阿里支付
+# 支付宝网关名、partnerId和appId
+open_api_domain: https://openapi.alipaydev.com/gateway.do
+mcloud_api_domain: http://mcloudmonitor.com/gateway.do
+pid: 2088102179138646
+appid: 2016101100663766
+
+# RSA私钥、公钥和支付宝公钥
+private_key: MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDzXhGi+A4HhnkKQMj3mK1coJm2h0XIwfLZr+etbqdzkUSpB9+aEirlc1KjR6eIVXouXwQNt6Y4HVpm+SS5YQ967yKnxV4k+p+c1O7UuuMlZ8fSVoa1/Juu0zJaYNf36ZJJe2R6ofMyt/CRN5p58VdKEMAoYnEHPE5ZRe+kr0dTE7KHgsdOrXPtuIins9CZYBXBh1X3pDL7hYM7l3QjdeUNwTIKqQNSGSr4WWh6yHHmtTsW6vjZJi9kb58Hzbm2Avz7bKH4NRn2VrnzIlp1uczPXDzAz069C4z3uRRCd11/qQ+pW76XIzkOzZEUAMZe9R0Z8gknJ6MHOz1a3AAaD8RxAgMBAAECggEAM0/wNAZNHvURbEIAnYPJebA6+KtI4W1TQOa/2GduUwWcDm+ki52tAbfxApBHGI29Ny29cw73svktaGy7e4KleuwUyH7qvK1DHhQfTycgYXCiRw0LVi+uu4u4ICovHwxWVbv4kYq39kemJ1gr7+4c03b4rQskfbwPYO9H+dcjGLazOizvq/I+Vaw4SYZatNTBaqeGwrYXT8MBGWJc4YYqiK/HtmKk+0gHDQdWsAvd9a1zLleR9DfI2EknJK94oz4IGUr27IK+XLK0WR0uaWv9mt+UXI4FljYNs2BrQKhzpqgqXeptd2jIEnXqk8cXQZX8aDaa8EeYLB2YF6a3sZW4AQKBgQD51eba8B/w1GrsWd7NGGsLi1WXRjNniGo9b0Bnc7uPcl3ZthfYLTL69GxppgiTosENRfRyXQZqPxISgj+hcJgHF3WlCJD/MxpmY3zXFwp/KXgjjxPwcGCCvOiEIB+sQMgpcCxzwR2X0rM2IvOstrD9UFrLw0wy6KcPOTHmx2EwMQKBgQD5X0+iPyuc0LSxbdWHNKNCUjBigCTo1eJhUkwKNLqqs8NhG96Cl0NxsOHr+38sYcFmeW36pnsMnsBhUh0rYJo3J07DSona0b2fVo5wF1Ahwtg38iRDW4h4laEyjhk3D5olXEJi2XadSLz/y+4ayxwuWHxkWoKKBmMxLxALT7EIQQKBgQC1SyAjvd4fv7T7X9fK0q5TCUAJ7xo8RgR6IjIFIDl5xY8O/hFdgKce7qGBJMfSgmc+v4W8O379OFlf7v5Ho1Hey4pGQOofFjFRHV6pIoIudqREgX4BmzqdhIHh5wG02KmnUEwhj4Bu/KmpXkGfEk9q8pWAiW7Q/nzEEkgA5KvE8QKBgGAQBT89EnHgPBs1clIZRuLfgmAPeShwbDqNV1l/IoFrqlIYSEkKOCLtvroHMeBI8BWnpWQvCau84+MZnL7/AalJbR/x8NTogyGEWG55rJa01lIG501DT3kUOvqcnr4FNp45wiEOIJFKWfQ3/Ms5fuujjpeh/jNpboCd3pJc6peBAoGBAObFbwQ8piSxcICoLz3KpCDvXvs2x85b7KGoqcasNWmq56sa8KgNuG90KFeqfDPxYyAQWFNiVQ85gxNoEuapksfdmiCrcsAb1CaP+/wt4c/xnS9X5dd5ksrh0vsVz6COP3kf1V47cMOFtVs31USlLYJHUVztUaOeDfEOI8gq1/kD
+public_key: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA814RovgOB4Z5CkDI95itXKCZtodFyMHy2a/nrW6nc5FEqQffmhIq5XNSo0eniFV6Ll8EDbemOB1aZvkkuWEPeu8ip8VeJPqfnNTu1LrjJWfH0laGtfybrtMyWmDX9+mSSXtkeqHzMrfwkTeaefFXShDAKGJxBzxOWUXvpK9HUxOyh4LHTq1z7biIp7PQmWAVwYdV96Qy+4WDO5d0I3XlDcEyCqkDUhkq+Floeshx5rU7Fur42SYvZG+fB825tgL8+2yh+DUZ9la58yJadbnMz1w8wM9OvQuM97kUQnddf6kPqVu+lyM5Ds2RFADGXvUdGfIJJyejBzs9WtwAGg/EcQIDAQAB
+
+#SHA1withRsa对应支付宝公钥
+#alipay_public_key = MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDDI6d306Q8fIfCOaTXyiUeJHkrIvYISRcc73s3vF1ZT7XN8RNPwJxo8pWaJMmvyTn9N4HQ632qJBVHf8sxHi/fEsraprwCtzvzQETrNRwVxLO5jVmRGi60j8Ue1efIlzPXV9je9mkjzOmdssymZkh2QhUrCmZYI/FCEa3/cNMW0QIDAQAB
+
+#SHA256withRsa对应支付宝公钥
+alipay_public_key: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAkkctIbJPq4KZou+S3hUUN5fwiNzSJTnEtdNd0la18N3H61WlS108C/NRwvhZdmm7CVve81647lK79jbQLpnYvFoshmnTZjy0YYDJSE90eWlXS13aGBC0HsjK7gLh7kwp8TEQmxul4GtMLtxEJegkA+cDkw7vcALNyG7OqXbzM/VLU3V0DPCvMewnX9A0Wu0ub+90M+0ZJWRMySwloEDYidPbGOEndFCtyuEMziMWRYuW1CLc5P6+ciL/QFhqGyvaeDyZdjecE0KQ9Yo5FNYg+/X0u3UYYXcX5lX20ohjlgbeDEqc5J73/FpMAiQpBS2tP3Xef8iY1BK7ETvag6zAwwIDAQAB
+# 签名类型: RSA->SHA1withRsa,RSA2->SHA256withRsa
+sign_type: RSA2
+# 当面付最大查询次数和查询间隔（毫秒）
+max_query_retry: 5
+query_duration: 5000
+
+# 当面付最大撤销次数和撤销间隔（毫秒）
+max_cancel_retry: 3
+cancel_duration: 3
+
+# 交易保障线程第一次调度延迟和调度间隔（秒）
+heartbeat_delay: 5
+heartbeat_duration: 5
+
+# 七牛云上传配置
+qiniu:
+  accessKey: p_NTwd7c32ZfzDO_7oMw4jPEezrBg0pseTcJXbS_
+  secretKey: rdTO7mbFSYxOESDOMzb0CKljU19XNAzOcgFADjX1
+  bucket: wolaitouresource
+  path: ityoudream.com
+#mybatis 分页插件
+pagehelper:
+  helperDialect: mysql
+  reasonable: true
+  supportMethodsArguments: true
+  params: count=countSql

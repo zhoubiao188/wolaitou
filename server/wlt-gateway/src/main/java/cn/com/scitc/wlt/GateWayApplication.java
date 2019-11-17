@@ -7,6 +7,7 @@
 
 package cn.com.scitc.wlt;
 
+import com.ctrip.framework.apollo.spring.annotation.EnableApolloConfig;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
@@ -23,8 +24,9 @@ import reactor.core.publisher.Mono;
 
 @EnableDiscoveryClient
 @SpringBootApplication
+@EnableApolloConfig
 public class GateWayApplication {
-    public static void main(String[] args) {
+    public static void main(    String[] args) {
         SpringApplication.run(GateWayApplication.class, args);
     }
 
@@ -49,17 +51,11 @@ public class GateWayApplication {
                 return Mono.empty();
 
             }
-
-
             if (!CorsUtils.isCorsRequest( request )) {
 
                 return chain.filter( ctx );
-
             }
-
             HttpHeaders requestHeaders = request.getHeaders();
-
-
             HttpMethod requestMethod = requestHeaders.getAccessControlRequestMethod();
 
             HttpHeaders headers = response.getHeaders();
@@ -73,7 +69,6 @@ public class GateWayApplication {
                 headers.add( HttpHeaders.ACCESS_CONTROL_ALLOW_METHODS, requestMethod.name() );
 
             }
-
             headers.add( HttpHeaders.ACCESS_CONTROL_ALLOW_CREDENTIALS, "true" );
 
             headers.add( HttpHeaders.ACCESS_CONTROL_EXPOSE_HEADERS, ALL );
@@ -87,7 +82,6 @@ public class GateWayApplication {
                 return Mono.empty();
 
             }
-
 
             return chain.filter( ctx );
 

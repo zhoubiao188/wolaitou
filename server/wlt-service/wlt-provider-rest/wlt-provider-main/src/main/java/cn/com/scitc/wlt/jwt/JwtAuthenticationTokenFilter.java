@@ -7,17 +7,15 @@
 
 package cn.com.scitc.wlt.jwt;
 
-import cn.com.scitc.wlt.model.WltUser;
 import cn.com.scitc.wlt.util.JwtUtils;
+import cn.com.scitc.wlt.model.WltUser;
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
-
 import javax.annotation.Resource;
 import javax.servlet.FilterChain;
 import javax.servlet.ServletException;
@@ -48,17 +46,29 @@ public class JwtAuthenticationTokenFilter extends OncePerRequestFilter {
 
         String username = jwtUtils.getUsernameFromToken(auth_token);
 
-        logger.info(String.format("Checking authentication for userDetail %s.", username));
-
         if (jwtUtils.containToken(username, auth_token) && username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
             WltUser userDetail = jwtUtils.getUserFromToken(auth_token);
             if (jwtUtils.validateToken(auth_token, userDetail)) {
                 UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(userDetail, null, userDetail.getAuthorities());
                 authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-                logger.info(String.format("Authenticated userDetail %s, setting security context", username));
                 SecurityContextHolder.getContext().setAuthentication(authentication);
             }
         }
         chain.doFilter(request, response);
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

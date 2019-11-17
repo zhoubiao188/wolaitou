@@ -3,7 +3,7 @@
     <div class="container">
         <swiper class="swiper_size" to="div" :options="swiperOption" ref="mySwiper">
             <swiper-slide v-for="slide in swiperSlides" :key="slide.id">
-              <img  :src="slide.url"/>
+             <img :src="slide.url">
             </swiper-slide>
             <div class="swiper-pagination"  slot="pagination"></div>
             <div class="swiper-button-prev" slot="button-prev"></div>
@@ -39,25 +39,38 @@ export default {
         loop: true,
         mousewheel: true
       },
-      swiperSlides: [{
-        id: '001',
-        url: require('@/assets/img/wlt.jpg')
-      }, {
-        id: '002',
-        url: require('@/assets/img/wlt.jpg')
-      }, {
-        id: '003',
-        url: require('@/assets/img/wlt.jpg')
-      }, {
-        id: '004',
-        url: require('@/assets/img/wlt.jpg')
-      }, {
-        id: '005',
-        url: require('@/assets/img/wlt.jpg')
-      }, {
-        id: '006',
-        url: require('@/assets/img/wlt.jpg')
-      }]
+      swiperSlides: []
+    }
+  },
+  mounted () {
+    this.getSwiperAll()
+  },
+  methods: {
+    getSwiperAll () {
+      return this.postRequest('/swiper/api/admin/getAllSwiper').then(res => {
+        if (res.data.message === '服务实例未启动') {
+          this.Message({
+            showClose: true,
+            message: '服务实例未启动',
+            type: 'error'
+          })
+        }
+        if (res.data.data.code === 200) {
+          res.data.data.data.forEach(e => {
+            this.swiperSlides.push({
+              id: e.id,
+              url: 'http://ityoudream.com/' + e.cdnPrefix,
+              createTime: e.createTime,
+              height: e.height,
+              width: e.width,
+              lastUpdateTime: e.lastUpdateTime,
+              path: e.path,
+              title: e.title,
+              userId: e.userId
+            })
+          })
+        }
+      })
     }
   }
 }
@@ -76,4 +89,8 @@ export default {
     height: 430px
     border: 3px orange
     margin-top: 40px
+  .swiper_size img {
+    width: 1200px
+    height: 430px
+  }
 </style>

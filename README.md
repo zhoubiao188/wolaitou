@@ -6,7 +6,7 @@
 后端使用的是最新的SpringCloud。
 
 # 要实现那些功能？
-基于token的用户模块，理财模块，订单模块，交易模块，后台模块，推送模块。
+基于token的用户模块，理财模块，订单模块，交易模块，后台模块，推送模块
 
 # 前期项目展示
 ![Image text](https://note.youdao.com/yws/api/personal/file/WEBdff0f5025a302f1af2c4311881d5bfd0?method=download&shareKey=cf3a0347650093e7fea0db0df56e6155)

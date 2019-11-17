@@ -7,17 +7,16 @@
 
 package cn.com.scitc.wlt.controller;
 
-import cn.com.scitc.wlt.mapper.WltUserMapper;
-import cn.com.scitc.wlt.mapper.WltUserRoleMapper;
-import cn.com.scitc.wlt.model.WltUser;
-import cn.com.scitc.wlt.service.SmsService;
-import cn.com.scitc.wlt.service.UserService;
 import cn.com.scitc.wlt.util.JwtUtils;
 import cn.com.scitc.wlt.util.LoginUserUtil;
 import cn.com.scitc.wlt.util.RedisUtil;
-import cn.com.scitc.wlt.utils.RetCode;
 import cn.com.scitc.wlt.vo.ApiResponse;
 import cn.com.scitc.wlt.vo.ServiceResult;
+import cn.com.scitc.wlt.mapper.WltUserMapper;
+import cn.com.scitc.wlt.mapper.WltUserRoleMapper;
+import cn.com.scitc.wlt.model.WltUser;
+import cn.com.scitc.wlt.service.sms.SmsService;
+import cn.com.scitc.wlt.service.user.UserService;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -87,33 +86,33 @@ public class UserController {
     public ApiResponse login(@RequestBody Map<String,String> map){
         String username = map.get("username");
         String password = map.get("password");
+
+          WltUser user =  userService.findUserByName(username);
         if (username == null || username.equals("")) {
             return ApiResponse.ofMessage(HttpStatus.BAD_REQUEST.value(), "用户名不能为空");
-        }
-
-        if (userService.findUserByName(username) == null) {
-            return ApiResponse.ofMessage(HttpStatus.BAD_REQUEST.value(), "用户名不存在");
-
         }
         if (password == null || password.equals("")) {
             return ApiResponse.ofMessage(HttpStatus.BAD_REQUEST.value(), "密码不能为空");
         }
 
-        if (!passwordEncoder.matches(password, wltUserMapper.selectPasswordByUsername(username))) {
-
-            return  ApiResponse.ofMessage( RetCode.ERROR.getCode(), "密码输入不正确，请重试");
-
+        if (user == null) {
+            return ApiResponse.ofMessage(HttpStatus.BAD_REQUEST.value(), "用户名不存在");
         }
 
-        UsernamePasswordAuthenticationToken upToken = new UsernamePasswordAuthenticationToken(username, password);
+        if (user.getStatus() == 1) {
+            return ApiResponse.ofMessage(HttpStatus.INTERNAL_SERVER_ERROR.value(), "账户已被冻结,请联系管理员");
+        }
 
+        if (!passwordEncoder.matches(password, wltUserMapper.selectPasswordByUsername(username))) {
+
+            return  ApiResponse.ofMessage(HttpStatus.INTERNAL_SERVER_ERROR.value(), "密码输入不正确，请重试");
+        }
+        UsernamePasswordAuthenticationToken upToken = new UsernamePasswordAuthenticationToken(username, password);
         final Authentication authentication = authenticationManager.authenticate(upToken);
         SecurityContextHolder.getContext().setAuthentication(authentication);
         final  WltUser userDetails = (WltUser)authentication.getPrincipal();
         final String token = jwtTokenUtil.generateAccessToken(userDetails);
         jwtTokenUtil.putToken(username, token);
-
-
         return ApiResponse.ofSuccess(token,userDetails);
     }
 
@@ -184,36 +183,34 @@ public class UserController {
     }
 
     @RequestMapping(value = "/updateUser",method = RequestMethod.PUT)
-    public ApiResponse updateUser( @RequestBody Map<String, String> map) {
-
+    public ApiResponse updateUser( @RequestBody WltUser user) {
         Integer userId = LoginUserUtil.getLoginUserId();
-        String email = map.get("email");
-        String phoneNumber = map.get("phoneNumber");
-        if (!StringUtils.isNotEmpty(email)) {
+
+        if (!StringUtils.isNotEmpty(user.getEmail())) {
             return ApiResponse.ofMessage(HttpStatus.BAD_REQUEST.value(), "邮箱不能为空");
         }
 
-        if (!StringUtils.isNotEmpty(phoneNumber)) {
+        if (!StringUtils.isNotEmpty(user.getPhoneNumber())) {
             return ApiResponse.ofMessage(HttpStatus.BAD_REQUEST.value(), "手机号码不能为空");
         }
 
-        if (!LoginUserUtil.checkEmail(email)) {
+        if (!LoginUserUtil.checkEmail(user.getEmail())) {
             return ApiResponse.ofMessage(HttpStatus.BAD_REQUEST.value(), "请输入正确的邮箱");
 
         }
-        if (!LoginUserUtil.checkTelephone(phoneNumber)) {
+        if (!LoginUserUtil.checkTelephone(user.getPhoneNumber())) {
             return ApiResponse.ofMessage(HttpStatus.BAD_REQUEST.value(), "请输入正确的手机号");
 
         }
 
-        if (userService.findUserByTelephone(phoneNumber) == null) {
+        if (userService.findUserByTelephone(user.getPhoneNumber()) == null) {
             return ApiResponse.ofMessage(HttpStatus.INTERNAL_SERVER_ERROR.value(), "手机号不存在");
 
         }
 
         if (userId !=null) {
-            userService.updateUser(userId,email,phoneNumber);
-            return ApiResponse.ofMessage(HttpStatus.OK.value(), "修改用户信息成功");
+            userService.updateUser(user);
+            return ApiResponse.ofMessage(HttpStatus.OK.value(), "更新用户信息成功");
         }
         return  ApiResponse.ofMessage(HttpStatus.INTERNAL_SERVER_ERROR.value(), "修改用户信息异常");
     }
@@ -233,7 +230,6 @@ public class UserController {
         if (!StringUtils.isNotEmpty(newPassword)) {
             return ApiResponse.ofMessage(HttpStatus.BAD_REQUEST.value(), "新密码不能为空");
         }
-
 
         boolean validatePwd = passwordEncoder.matches(oldPassword, user.getPassword());
         if (!validatePwd) {
@@ -279,10 +275,7 @@ public class UserController {
 
         }
 
-
-
         String result = smsService.getSmsCode(user.getPhoneNumber());
-
 
         if (result !=null && result.equals(inputCode)) {
             String encodePassword = passwordEncoder.encode(inputPassword);

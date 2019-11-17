@@ -40,7 +40,7 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint, Se
         response.setCharacterEncoding("UTF-8");
         response.setContentType("application/json; charset=utf-8");
         PrintWriter printWriter = response.getWriter();
-        printWriter.println(mapper.writeValueAsString(ApiResponse.ofMessage(HttpStatus.UNAUTHORIZED.value(), "token认证失败")));
+        printWriter.println(mapper.writeValueAsString(ApiResponse.ofMessage(HttpStatus.UNAUTHORIZED.value(), "长时间没有活动token过期")));
         printWriter.flush();
     }
 }

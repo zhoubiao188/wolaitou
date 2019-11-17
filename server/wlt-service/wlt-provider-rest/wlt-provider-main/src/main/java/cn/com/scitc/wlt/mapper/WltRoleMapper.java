@@ -17,10 +17,11 @@ public interface WltRoleMapper {
 
     int updateByPrimaryKey(WltRole record);
 
-   WltRole findRoleById( Integer userId);
+    WltRole findRoleById( Integer userId);
+
+    void updateRoleName(@Param("userId") Integer userId, @Param("name") String name);
 
     WltRole findRoleByUserId(@Param("userId") Integer userId);
 
-
-
+    WltRole findByUserIdRoleName(@Param("userId") Integer userId);
 }
