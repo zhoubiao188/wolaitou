@@ -6,7 +6,7 @@
         <groupId>cn.com.scitc</groupId>
         <artifactId>server</artifactId>
         <version>1.0-SNAPSHOT</version>
-        <relativePath/> <!-- lookup parent from repository -->
+        <relativePath>../pom.xml</relativePath>
     </parent>
     <groupId>cn.com.scitc.wlt</groupId>
     <artifactId>wlt-monitor</artifactId>
